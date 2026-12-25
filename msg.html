@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رسالة ليكي</title>
+<meta name="claude:search" content="A sealed envelope with a countdown to 2027 that opens into a New Year letter with fireworks. Arabic greeting card on a night sky.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14183a;--sky2:#2b2350;--paper:#fbf6ee;--env:#e9d3c4;--env2:#dcbfae;--wine:#8e2440;--gold:#e8c27a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:inherit;margin:0;padding:0}
+html,body{height:100%}
+html{background:var(--sky)}
+body{background:radial-gradient(120% 80% at 50% 100%,var(--sky2),var(--sky));color:var(--paper);font-family:Tajawal,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;text-align:center;overflow:hidden}
+h1{font:700 2rem/1.5 "Aref Ruqaa",serif;color:var(--gold);padding:0 16px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;background:var(--env2);border:0;border-radius:8px;perspective:900px;cursor:pointer;box-shadow:0 30px 60px #0008}
+.front,.flap,.letter{position:absolute}
+.letter{inset:8% 6%;background:var(--paper);border-radius:4px;z-index:1;transition:transform .9s .7s}
+.front{inset:0;background:var(--env);z-index:2;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{inset:0 0 40% 0;background:var(--env2);filter:brightness(1.06);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.seal{position:absolute;top:60%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--wine);color:var(--gold);font-size:1.8rem;line-height:64px;z-index:4;box-shadow:inset 0 0 0 4px #0003,0 4px 10px #0005;transition:opacity .3s}
+.ready .seal{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{scale:1.14;box-shadow:0 0 28px var(--gold)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{rotate:-3deg}75%{rotate:3deg}}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0}
+.open .letter{transform:translateY(-55%)}
+#time{display:flex;gap:10px;direction:ltr}
+#time div{width:68px;padding:10px 0;border:1px solid #e8c27a55;border-radius:12px}
+#time b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums}
+#time span{font-size:.8rem;opacity:.75}
+#card{position:fixed;z-index:2;inset:0;margin:auto;width:min(90vw,380px);height:fit-content;max-height:86%;overflow:auto;background:var(--paper);color:#3a2430;border-radius:14px;padding:32px 24px;font:1.25rem/2.1 "Aref Ruqaa",serif;box-shadow:0 0 0 100vmax #0b0d24b0;opacity:0;visibility:hidden;scale:.6;transition:.8s}
+#card.show{opacity:1;visibility:visible;scale:1}
+#card h2{color:var(--wine);font-size:1.8rem;margin-bottom:12px}
+#card button{margin-top:20px;background:none;border:1px solid var(--wine);color:var(--wine);border-radius:99px;padding:6px 22px;font:1rem Tajawal,sans-serif}
+/* premium */
+:root{--sky:#0c1030;--sky2:#3a1f45;--paper:#fdf8ef;--env:#7d1d39;--env2:#5c1229;--wine:#7d1d39;--gold:#e9c57e}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff9,#0000),radial-gradient(1px 1px at 70% 60%,#fff8,#0000),radial-gradient(1.5px 1.5px at 45% 80%,#e9c57e99,#0000);background-size:170px 190px,130px 150px,220px 240px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+h1{font-size:2.3rem;text-shadow:0 0 24px #e9c57e66}
+#env{box-shadow:0 30px 70px #000a,0 0 60px #e9c57e22;animation:float 4s ease-in-out infinite}
+#env.open{animation:none;margin-top:40px}
+@keyframes float{50%{translate:0 -10px}}
+.front{background:linear-gradient(33deg,#0000 49.6%,#e9c57e88 50%,#0000 50.4%),linear-gradient(-33deg,#0000 49.6%,#e9c57e88 50%,#0000 50.4%),linear-gradient(160deg,#9a2a4a,#6b1731)}
+.front::after{content:"To Mai";direction:ltr;position:absolute;bottom:9%;inset-inline:0;font:1.35rem "Aref Ruqaa",serif;color:var(--gold)}
+.flap{background:linear-gradient(#8d2341,#6b1731);filter:drop-shadow(0 2px 0 #e9c57e)}
+.letter{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px}
+.seal{width:72px;height:72px;line-height:72px;font:700 2.1rem/72px Georgia,serif;color:#5a3a0c;background:radial-gradient(circle at 35% 30%,#ffe9b0,#d9a94f 55%,#a8762a);box-shadow:inset 0 0 0 5px #8a5c1855,0 6px 14px #0007}
+#time div{background:#ffffff0d;backdrop-filter:blur(6px)}
+#card{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;padding:40px 28px;background:radial-gradient(circle at 50% 0,#fff,var(--paper) 60%,#f4e6cd);transition:.9s cubic-bezier(.2,.9,.3,1.15);translate:0 60px}
+#card.show{translate:0 0}
+#card h2{font-size:2.1rem}
+#card.show h2,#card.show p{animation:in 1s .5s both}
+#card.show p{animation-delay:1.3s}
+@keyframes in{from{opacity:0;translate:0 14px;filter:blur(4px)}}
+#card h2{font:700 2.3rem/1.3 "Dancing Script",cursive;margin-bottom:18px}
+#msg{font:1.08rem/2 "Aref Ruqaa",serif}
+#msg p+p{margin-top:10px}
+#card.show #msg{animation:in 1s 1.3s both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<h1 id="title">في رسالة مستنياكي</h1>
+<button id="env" aria-label="الظرف">
+  <div class="letter"></div><div class="front"></div><div class="flap"></div><div class="seal">M</div>
+</button>
+<div id="time"></div>
+<p id="hint">هتتفتح مع أول دقيقة في 2027</p>
+<div id="card">
+  <h2 dir="ltr">Happy New Year Mai</h2>
+  <div id="msg"><p>أتمنى تكون سنة سعيدة، وأحلى من اللي قبلها عليكي، وسنة جميلة تحققي فيها كل اللي نفسك فيه.</p><p>حبيت أكون أول واحد يبعتلك هابي ماسدج، لأنك عارفة غلاوتك عندي قد إيه، ودي أقل حاجة أقدر أعملهاك.</p><p>كفاية إنك أكتر حد بحبه، وبعشق اليوم اللي بتكلم معاك فيه، وببقى مبسوط على طول ما إنتي جنبي. وديما لمة بشوف بنات في أي حتة، بحمد ربنا عليكي، من كتر ما إنتي كويسة، ودا بيخليني بحبك اكتر و اكتر والله.</p><p>ويارب كل سنة نكون مع بعض، ومفيش بينا أي حاجة وحشة، ولا حد شايل من التاني، ولا حد مش طايق التاني.</p></div>
+  <button onclick="card.classList.remove('show')">اقفلي الرسالة</button>
+</div>
+<canvas id="fx"></canvas>
+<script>
+const $=id=>document.getElementById(id),env=$('env'),card=$('card'),target=new Date(2027,0,1).getTime();
+let ready=false,opened=false,unused=0;
+function tick(){
+  let left=Math.max(0,target-Date.now()),s=Math.ceil(left/1000);
+  const v=[[s/86400|0,'يوم'],[(s/3600|0)%24,'ساعة'],[(s/60|0)%60,'دقيقة'],[s%60,'ثانية']];
+  $('time').innerHTML=v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  if(!left&&!ready){ready=true;env.classList.add('ready');$('hint').textContent='دوسي على الختم';$('title').textContent='الرسالة وصلت'}
+}
+tick();setInterval(tick,500);
+env.onclick=()=>{
+  if(!ready){env.classList.remove('shake');void env.offsetWidth;env.classList.add('shake');$('hint').textContent='لسه شوية، استني رأس السنة';return}
+  if(opened){card.classList.add('show');return}
+  opened=true;env.classList.remove('ready','shake');env.classList.add('open');
+  setTimeout(()=>{card.classList.add('show');fireworks()},1700);
+};
+const c=$('fx'),x=c.getContext('2d');let P=[];
+function fireworks(){
+  const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d);
+  const burst=()=>{const bx=Math.random()*innerWidth,by=Math.random()*innerHeight*.5+40,h=Math.random()*360;
+    for(let i=0;i<60;i++){const a=i/60*6.283,v=Math.random()*3+1.5;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}};
+  let n=0;burst();const t=setInterval(()=>{burst();if(++n>16)clearInterval(t)},450);
+  (function draw(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    P=P.filter(p=>p.l>0);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.l-=.013;x.fillStyle=`hsla(${p.h},95%,68%,${Math.max(p.l,0)})`;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+    if(P.length||n<=16)requestAnimationFrame(draw);
+  })();
+}
+</script>
+</body>
+</html>
